@@ -1,4 +1,4 @@
-# Rust csvchk
+# csvchk
 
 Vertical view of delimited text records.
 
