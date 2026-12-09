@@ -16,7 +16,18 @@ permissions:
   contents: read
 
 jobs:
+  # Stop before building anything if the tag, Cargo.toml and CHANGELOG
+  # disagree: a version can never be re-uploaded to PyPI.
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag matches Cargo.toml and CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/')
+        run: .github/check-version.sh "${GITHUB_REF_NAME#v}"
+
   linux:
+    needs: check-version
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -36,6 +47,7 @@ jobs:
           path: dist
 
   macos:
+    needs: check-version
     runs-on: macos-latest
     strategy:
       matrix:
@@ -53,6 +65,7 @@ jobs:
           path: dist
 
   windows:
+    needs: check-version
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -67,6 +80,7 @@ jobs:
           path: dist
 
   sdist:
+    needs: check-version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Tag matches Cargo.toml and CHANGELOG.md
+        run: .github/check-version.sh "${GITHUB_REF_NAME#v}"
       - uses: taiki-e/create-gh-release-action@v1
         with:
           prefix: "v"
