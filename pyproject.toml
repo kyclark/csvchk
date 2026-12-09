@@ -1,0 +1,28 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "csvchk"
+description = "Vertical view of delimited text records"
+readme = "README.md"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Ken Youens-Clark", email = "kyclark@gmail.com" }]
+requires-python = ">=3.8"
+keywords = ["csv", "tsv", "delimited"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Rust",
+]
+# The version comes from Cargo.toml so the crate and the wheel never drift.
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/kyclark/csvchk"
+"Bug Tracker" = "https://github.com/kyclark/csvchk/issues"
+
+[tool.maturin]
+# Package the compiled `csvchk` executable itself; no Python module.
+bindings = "bin"

@@ -2,6 +2,25 @@
 
 Vertical view of delimited text records.
 
+## Install
+
+With Cargo:
+
+```
+$ cargo install csvchk
+```
+
+With pip (or `uv tool install csvchk` / `pipx install csvchk`), which
+installs the same compiled program; no Rust toolchain is needed on the
+platforms that have a prebuilt wheel:
+
+```
+$ pip install csvchk
+```
+
+Prebuilt binaries are also attached to each
+[GitHub release](https://github.com/kyclark/csvchk/releases).
+
 ## Usage
 
 Run with `-h|--help` to read usage:
