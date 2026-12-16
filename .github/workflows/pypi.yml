@@ -46,22 +46,26 @@ jobs:
           name: wheels-linux-${{ matrix.target }}-${{ matrix.manylinux }}
           path: dist
 
+  # One macOS job builds both architectures, since macOS runners are
+  # often scarce and publishing waits for this job.
   macos:
     needs: check-version
     runs-on: macos-latest
-    strategy:
-      matrix:
-        target: [x86_64, aarch64]
     steps:
       - uses: actions/checkout@v7
-      - name: Build wheels
+      - name: Build wheels (Apple Silicon)
         uses: PyO3/maturin-action@v1
         with:
-          target: ${{ matrix.target }}
+          target: aarch64
+          args: --release --out dist
+      - name: Build wheels (Intel)
+        uses: PyO3/maturin-action@v1
+        with:
+          target: x86_64
           args: --release --out dist
       - uses: actions/upload-artifact@v4
         with:
-          name: wheels-macos-${{ matrix.target }}
+          name: wheels-macos
           path: dist
 
   windows:
